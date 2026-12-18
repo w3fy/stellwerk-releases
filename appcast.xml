@@ -1,8 +1,32 @@
-<?xml version="1.0" standalone="yes"?><!-- sparkle-sign-warning:
+<?xml version="1.0" standalone="yes"?>
+<!-- sparkle-sign-warning:
 IMPORTANT: This file was signed by Sparkle. Any modifications to this file requires re-signing this file with generate_appcast or sign_update! The signed signature will be embedded at the end of this file.
---><rss xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" version="2.0">
+-->
+<rss xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" version="2.0">
     <channel>
         <title>Stellwerk</title>
+        <item>
+            <title>0.1.1</title>
+            <pubDate>Fri, 18 Dec 2026 12:44:04 +0100</pubDate>
+            <sparkle:version>3</sparkle:version>
+            <sparkle:shortVersionString>0.1.1</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+            <description><![CDATA[<ul>
+<li>Authentication failures on remote operations are now explained with the actual cause and the matching fix:</li>
+  rejected HTTPS credentials (update the token in Settings → Accounts), refused SSH keys and host-key
+  verification problems each get their own guidance instead of raw git stderr.
+<li>Commits failing because the repository signs them (`commit.gpgsign`) now explain how to repair the GPG</li>
+  setup or turn signing off for the repository — previously just git's terse error.
+<li>Reminder before access tokens lapse (PLAN.md §7.4): manually managed tokens (Bitbucket API tokens, GitLab</li>
+  PATs, …) can carry their expiry date in the account editor. Inside the last two weeks the app warns in
+  Settings → Accounts and posts a notification once a day. Tokens the app renews itself never trigger this.
+</ul>
+]]></description>
+            <enclosure url="https://github.com/w3fy/stellwerk-releases/releases/download/v0.1.1/Stellwerk-0.1.1.zip" length="6239242" type="application/octet-stream" sparkle:edSignature="4l0CAyYluCACUyUBC4ygJTUwzcmhoauLundDbRE55BfrDY9iwCDQIt/5vlp+nAU1wLXFwoq30iKyNP+OzDwbCg=="/>
+            <sparkle:deltas>
+                <enclosure url="https://github.com/w3fy/stellwerk-releases/releases/download/v0.1.1/Stellwerk3-2.delta" sparkle:deltaFrom="2" length="730798" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="976464" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="TzsggmOjKV6jZqBjPWY7UCdslPVmbswj+Aq1RGLyTFtJ8Fh2cAHwhxls4hCl4PB+K92rIKYd+L9H+N9H4u3ICg=="/>
+            </sparkle:deltas>
+        </item>
         <item>
             <title>0.1.0</title>
             <pubDate>Fri, 18 Dec 2026 12:01:44 +0100</pubDate>
@@ -107,10 +131,11 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
   subscription keys renew themselves at startup with a grace period, and a lost key can be recovered by email
   from inside the app.</ul>
 ]]></description>
-            <enclosure url="https://github.com/w3fy/stellwerk-releases/releases/download/v0.1.0/Stellwerk-0.1.0.zip" length="6208540" type="application/octet-stream" sparkle:edSignature="W6MEubrbX9rjFrEkovHFTiklvHBkvg4Fgfsuw06JSvgL1jYqLtZfJJH3N/NbJi7QR0TAB2sR1PxD0T3rBkm+AQ=="></enclosure>
+            <enclosure url="https://github.com/w3fy/stellwerk-releases/releases/download/v0.1.1/Stellwerk-0.1.0.zip" length="6208540" type="application/octet-stream" sparkle:edSignature="W6MEubrbX9rjFrEkovHFTiklvHBkvg4Fgfsuw06JSvgL1jYqLtZfJJH3N/NbJi7QR0TAB2sR1PxD0T3rBkm+AQ=="/>
         </item>
     </channel>
-</rss><!-- sparkle-signatures:
-edSignature: JhI/gGXJN+B/EmOvV0FYBF/oUb8P9hZz/iBkb/VvVzolRdO8Ze8w+uF4fc5kbm23drw0wObKJIl9JhpSna+4BA==
-length: 10996
+</rss>
+<!-- sparkle-signatures:
+edSignature: RBrXwTQTHvpcOETL7sPdbx8e/acPjxTd3g6tRUpaVeoUaRPkp5iZMRnSvgCZq+ANg/+Jm5YiGVo/7+5VOcOeAA==
+length: 12954
 -->
