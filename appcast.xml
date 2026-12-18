@@ -1,0 +1,116 @@
+<?xml version="1.0" standalone="yes"?><!-- sparkle-sign-warning:
+IMPORTANT: This file was signed by Sparkle. Any modifications to this file requires re-signing this file with generate_appcast or sign_update! The signed signature will be embedded at the end of this file.
+--><rss xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" version="2.0">
+    <channel>
+        <title>Stellwerk</title>
+        <item>
+            <title>0.1.0</title>
+            <pubDate>Fri, 18 Dec 2026 12:01:44 +0100</pubDate>
+            <sparkle:version>2</sparkle:version>
+            <sparkle:shortVersionString>0.1.0</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+            <description><![CDATA[<ul>
+<li>Project skeleton: XcodeGen project, GitKit package, empty main window (de/en).</li>
+<li>GitKit core: locate a supported git (Homebrew, /usr/local, Xcode CLT), adopt `PATH` and `SSH_AUTH_SOCK` from the</li>
+  login shell, run git non-interactively with streamed progress, stdin input and Ctrl-C-like cancellation.
+<li>GitKit parsers: status (incl. renames, conflicts, submodules), branches/tags, stashes, progress lines with a</li>
+  continuous overall progress bar, unified diffs, and conflict sides per operation (ours/theirs swap during rebase).
+<li>Repository API: status (optional fsmonitor), stage/unstage with literal paths, diffs, commit/amend with hook</li>
+  output, branches (create, checkout incl. remote tracking, rename, safe delete), stashes (verified drop, restore)
+  and conflict resolution (take side, keep/delete, continue, abort). Writes are serialised per repository.
+<li>Safety layer: detection of merges/rebases/cherry-picks/reverts/bisects in progress and of leftover `index.lock`</li>
+  files (removable only after confirmation), preflight risks before commit/checkout/branch deletion/discard, and
+  discarding changes with an automatic backup, Trash for untracked files and an exact undo.
+<li>App: repository sidebar (add via ⌘O or drag and drop, reorder, remove, finds moved folders), repository overview,</li>
+  first-launch check for Git and the commit identity, activity indicator in the toolbar with popover and result
+  message, and an activity log window listing every Git command (⌥⌘L). German and English.
+<li>Change list: staged and unstaged changes (and conflicts) as a fast tree or flat list that refreshes automatically</li>
+  when files change; stage/unstage by double-click, Space, context menu or "Stage All"; discard unstaged changes
+  (⌘⌫) after an always-shown confirmation, with backup and undo (toolbar button or ⌘Z). "Don't ask again" for
+  low-risk confirmations.
+<li>Diff pane: selecting files shows their unified diff (staged vs. working tree, renames, deletions, new and binary</li>
+  files, mode changes, LFS pointers, untracked folders) in a read-only text view with line numbers and colored
+  additions/deletions. Conflicted files show their content with highlighted conflict markers. Whitespace can be
+  ignored (-w); diffs over 10,000 lines or 1 MB ask before rendering. The diff updates live when the file changes.
+<li>Commit area below the change list: commit message editor with staged-file counter, commit button (⌘⏎) and</li>
+  "Amend". Preflight warnings (detached HEAD, files that may contain secrets, files over 50 MB, leftover conflict
+  markers) ask for confirmation with "Don't ask again"; amending a pushed commit always asks. Messages are passed
+  to git via stdin, drafts are persisted per repository and survive restarts. A commit can be undone (toolbar
+  button or ⌘Z) as long as HEAD has not moved on — the changes stay staged and the message returns to the editor.
+<li>Branch picker in the toolbar: popover with filter listing local and remote branches, tags and stashes; create,</li>
+  rename and delete branches, switch to a branch. Switching with uncommitted changes asks whether to carry them
+  along or stash them first (choice can be remembered); the stash is kept as a safety copy. Stashes can be
+  created (optionally with untracked files), applied, popped and dropped — dropping always asks and can be undone
+  by restoring the stash commit.
+<li>Repository state banner: while a merge, rebase, cherry-pick or revert is in progress it offers Continue and</li>
+  Abort (always confirmed, restores the pre-operation state); a leftover `index.lock` can be removed after
+  confirmation — only when it is stale, unchanged and no git process is using that repository.
+<li>Refs column between the repository list and the workspace (Tower-style): the "Workspace" entry selects the main</li>
+  view; sections list local branches, remote branches per remote, tags and stashes with "+" buttons for new
+  branches and stashes. The column can be hidden via a toolbar toggle (persisted); a "+" menu at the bottom keeps
+  the create actions reachable for keyboard and VoiceOver users.
+<li>One full-width toolbar header above all columns: the repository list is now a regular collapsible column</li>
+  (⌃⌘S, persisted) like the refs column instead of a NavigationSplitView sidebar, so window title, buttons and
+  dividers line up consistently no matter which columns are hidden.
+<li>Conflict help in the change list: a context menu on conflicted files offers "Take Current/Incoming Version"</li>
+  labelled with the real branch or operation ("stashed changes", picked commit, …) — correctly swapped during
+  rebase — "Keep File"/"Delete File" for delete/modify conflicts, "Open in Merge Tool" (tools detected via
+  `merge.tool` and `git mergetool --tool-help`, run non-interactively without `*.orig` files) and "Mark as
+  Resolved…", which warns first if `<<<<<<<`/`>>>>>>>` markers remain. Finishing a merge opens a sheet with the
+  `MERGE_MSG` commit message; a stash that applied with conflicts stays in the list until the banner offers
+  "Drop Stash…" once everything is resolved. Branches and stashes now reload together with the status.
+<li>Stellwerk quits when the last window is closed (configurable in Settings → General).</li>
+<li>"Open in" (PLAN.md §9.4): the toolbar menu lists every installed editor and terminal (detected by bundle ID)</li>
+  to open the repository folder; File menu shortcuts ⇧⌘E (editor), ⇧⌘T (terminal) and ⇧⌘R (Finder) use the
+  default from Settings → Integration. The change list context menu and the repository sidebar offer the same.
+<li>Settings window (⌘,): General (quit-on-close), Integration (default editor/terminal, "Automatic" = first</li>
+  installed), Safety (list and reset "Don't ask again" confirmations) and Notifications (optional notification
+  when an operation finishes while Stellwerk is in the background).
+<li>More shortcuts: ⇧⌘N New Branch, ⇧⌘S Stash Changes, ⌘. cancels the running cancellable operation (stash is</li>
+  cancellable now; remote operations will use it too).
+<li>Monorepo acceptance (PLAN.md §6): branch list filter plus automatic prefix grouping ("feature/…" becomes an</li>
+  expandable folder) keep 5,000 branches usable in the refs column and the branch picker; the same filter field
+  sits on top of the refs column. Cancelling a running operation no longer shows an error alert — the activity
+  pill reports "cancelled" instead.
+<li>Remote operations (PLAN.md §7, M2): fetch, pull (fast-forward only, with autostash and a divergence dialog</li>
+  offering merge or rebase) and push — with live progress, cancellation (⌘.) and a preview of the commits about
+  to be sent; the first push of a branch offers to set its upstream. Remotes can be added, renamed, edited and
+  removed (with undo), upstreams reassigned per branch. A background `ls-remote` check compares the remote with
+  the local tracking refs — online only, paused on metered connections and in Low Power Mode, never opening a
+  dialog — and flags new, changed and gone branches on the sync buttons, the refs toggle and in a banner without
+  downloading anything; unreachable remotes get a subtle warning. Clone over HTTPS or SSH with progress.
+<li>Authentication (PLAN.md §8): a helper binary answers git's credential prompts through the app — silently for</li>
+  remembered credentials and bound accounts, with a dialog otherwise. Hosting accounts (GitHub via OAuth device
+  flow, Bitbucket and GitLab via token, self-hosted instances) live in the keychain and bind per remote; bound
+  operations authenticate non-interactively with exactly that account — other credential helpers on the machine
+  are bypassed, a per-remote SSH key is injected, and a token is never handed to a different host or an SSH
+  password prompt. Expiring OAuth tokens renew themselves before use.
+<li>Clone from the account list (PLAN.md §8): every repository the accounts can see — grouped by owner,</li>
+  searchable, marked when already cloned — with HTTPS/SSH choice, optional partial clone, `upstream`
+  preconfigured for forks and the account bound implicitly.
+<li>Tags: create (lightweight or annotated, at HEAD or any branch), push (never forced — a diverged remote tag is</li>
+  reported), delete with confirmation and undo, check out as detached HEAD.
+<li>Commit history (PLAN.md §14): a lane graph with author avatars, ref badges and incremental loading, compressed</li>
+  under many parallel branches. The context menu offers cherry-pick, revert and reset with the usual safety
+  copies; unpushed commits are marked, and branch rows show their upstream ahead/behind counts.
+<li>Reflog and backups (PLAN.md §14): every move of HEAD and every safety copy left behind by destructive</li>
+  operations can be inspected and restored.
+<li>Diff pane additions: syntax highlighting, a side-by-side view, changed words emphasized inside paired lines,</li>
+  hunk- and line-level staging and discarding (by clicking a line number), and a `.gitignore` context menu in
+  the change list.
+<li>Commit message editor: separate summary, body and co-author fields. New repositories can be created from the</li>
+  toolbar "+" menu; the sidebar shows each repository's branch and upstream counts.
+<li>Updates (PLAN.md §10): the app updates itself via signed, notarised Sparkle releases — a small in-app toast</li>
+  and an Updates settings tab instead of a dialog, the relaunch of a downloaded update postponed until no git
+  operation is running.
+<li>Stellwerk Pro: the free tier covers three repositories; license keys are verified offline and activate more,</li>
+  subscription keys renew themselves at startup with a grace period, and a lost key can be recovered by email
+  from inside the app.</ul>
+]]></description>
+            <enclosure url="https://github.com/w3fy/stellwerk-releases/releases/download/v0.1.0/Stellwerk-0.1.0.zip" length="6208540" type="application/octet-stream" sparkle:edSignature="W6MEubrbX9rjFrEkovHFTiklvHBkvg4Fgfsuw06JSvgL1jYqLtZfJJH3N/NbJi7QR0TAB2sR1PxD0T3rBkm+AQ=="></enclosure>
+        </item>
+    </channel>
+</rss><!-- sparkle-signatures:
+edSignature: JhI/gGXJN+B/EmOvV0FYBF/oUb8P9hZz/iBkb/VvVzolRdO8Ze8w+uF4fc5kbm23drw0wObKJIl9JhpSna+4BA==
+length: 10996
+-->
