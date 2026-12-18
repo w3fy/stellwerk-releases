@@ -6,6 +6,36 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>Stellwerk</title>
         <item>
+            <title>0.3.0</title>
+            <pubDate>Fri, 18 Dec 2026 15:17:52 +0100</pubDate>
+            <sparkle:version>4</sparkle:version>
+            <sparkle:shortVersionString>0.3.0</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+            <description><![CDATA[<ul>
+<li>Remote branches can now be deleted from the context menu (level A confirmation): the remote's default</li>
+  branch is protected, and undo pushes the captured tip back, so a mistake is reversible.
+<li>Remotes advertising more than 500 branches are now polled scoped to the current upstream only</li>
+  (PLAN.md §4.4) — huge mirrors no longer cost network or flood the change badge with untracked branches.
+<li>The dock icon now shows a progress bar while operations run.</li>
+<li>Background notifications fire only for operations longer than 10 seconds, as planned — quick</li>
+  operations no longer spam Notification Center.
+<li>fsmonitor can now be switched off per repository (sidebar context menu) for setups where the daemon</li>
+  misbehaves.
+<li>Cloning from the provider list now asks before binding the account or writing its commit identity —</li>
+  previously the binding happened silently and the identity never came up at all.
+<li>Fixed the update reminder plumbing: Sparkle requires `standardUserDriverWillHandleShowingUpdate`</li>
+  once the app owns the showing of scheduled updates. The missing witness only cost a logged error
+  (toast and menu surfaces worked), but the contract is now implemented as designed.
+
+</ul>
+]]></description>
+            <enclosure url="https://github.com/w3fy/stellwerk-releases/releases/download/v0.3.0/Stellwerk-0.3.0.zip" length="6287417" type="application/octet-stream" sparkle:edSignature="rWMwFRzDaqY6QDEvg2ELpI7AC24HxDL+Rfu8K0oaipeYZRygLDql9DiWMujb7KZc3B3JhzRiTEosP9XUKL9WCQ=="/>
+            <sparkle:deltas>
+                <enclosure url="https://github.com/w3fy/stellwerk-releases/releases/download/v0.3.0/Stellwerk4-3.delta" sparkle:deltaFrom="3" length="757566" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="976464" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="rp72vi7LZ5KZOrK/0U1VxWQVZi36+oxwNl/8rc5c1KIiSpB3ZRbL/LCjwALBICPZaHIpBaPm5Wn+w0DcKcR2Dw=="/>
+                <enclosure url="https://github.com/w3fy/stellwerk-releases/releases/download/v0.3.0/Stellwerk4-2.delta" sparkle:deltaFrom="2" length="904950" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="976464" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="WTAdvIbRfssXPQgB5cDqUFlGj44Hs6+dctg9f5jUk1aYiI1gKMYxlmE64M4KCXTEYubYZ1y5+Gqkdb8ufmJCBw=="/>
+            </sparkle:deltas>
+        </item>
+        <item>
             <title>0.1.1</title>
             <pubDate>Fri, 18 Dec 2026 12:44:04 +0100</pubDate>
             <sparkle:version>3</sparkle:version>
@@ -22,7 +52,7 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
   Settings → Accounts and posts a notification once a day. Tokens the app renews itself never trigger this.
 </ul>
 ]]></description>
-            <enclosure url="https://github.com/w3fy/stellwerk-releases/releases/download/v0.1.1/Stellwerk-0.1.1.zip" length="6239242" type="application/octet-stream" sparkle:edSignature="4l0CAyYluCACUyUBC4ygJTUwzcmhoauLundDbRE55BfrDY9iwCDQIt/5vlp+nAU1wLXFwoq30iKyNP+OzDwbCg=="/>
+            <enclosure url="https://github.com/w3fy/stellwerk-releases/releases/download/v0.3.0/Stellwerk-0.1.1.zip" length="6239242" type="application/octet-stream" sparkle:edSignature="4l0CAyYluCACUyUBC4ygJTUwzcmhoauLundDbRE55BfrDY9iwCDQIt/5vlp+nAU1wLXFwoq30iKyNP+OzDwbCg=="/>
             <sparkle:deltas>
                 <enclosure url="https://github.com/w3fy/stellwerk-releases/releases/download/v0.1.1/Stellwerk3-2.delta" sparkle:deltaFrom="2" length="730798" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="976464" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="TzsggmOjKV6jZqBjPWY7UCdslPVmbswj+Aq1RGLyTFtJ8Fh2cAHwhxls4hCl4PB+K92rIKYd+L9H+N9H4u3ICg=="/>
             </sparkle:deltas>
@@ -131,11 +161,11 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
   subscription keys renew themselves at startup with a grace period, and a lost key can be recovered by email
   from inside the app.</ul>
 ]]></description>
-            <enclosure url="https://github.com/w3fy/stellwerk-releases/releases/download/v0.1.1/Stellwerk-0.1.0.zip" length="6208540" type="application/octet-stream" sparkle:edSignature="W6MEubrbX9rjFrEkovHFTiklvHBkvg4Fgfsuw06JSvgL1jYqLtZfJJH3N/NbJi7QR0TAB2sR1PxD0T3rBkm+AQ=="/>
+            <enclosure url="https://github.com/w3fy/stellwerk-releases/releases/download/v0.3.0/Stellwerk-0.1.0.zip" length="6208540" type="application/octet-stream" sparkle:edSignature="W6MEubrbX9rjFrEkovHFTiklvHBkvg4Fgfsuw06JSvgL1jYqLtZfJJH3N/NbJi7QR0TAB2sR1PxD0T3rBkm+AQ=="/>
         </item>
     </channel>
 </rss>
 <!-- sparkle-signatures:
-edSignature: RBrXwTQTHvpcOETL7sPdbx8e/acPjxTd3g6tRUpaVeoUaRPkp5iZMRnSvgCZq+ANg/+Jm5YiGVo/7+5VOcOeAA==
-length: 12954
+edSignature: KmYRnQxdxtfoDec3/g2G5euNvW7ke9U7alf/XE6OpUWIYR3eoIz0Zoxqim4ck/NiXMerdtRaBUHBnapSXpKwBg==
+length: 15739
 -->
